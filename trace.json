@@ -1,0 +1,776 @@
+{
+  "source": "C Core Simulator",
+  "blocks": [100, 500, 200, 300, 600],
+  "processes": [212, 417, 112, 426],
+  "strategies": {
+    "first": {
+      "name": "First Fit",
+      "steps": [
+        {
+          "processIndex": 0,
+          "processId": 1,
+          "processSize": 212,
+          "allocated": true,
+          "chosenBlockIndex": 1,
+          "chosenBlockId": 2,
+          "remainingInBlock": 288,
+          "explanation": "P1 (212 KB) -> Block 2 (500 KB): first block that fits (288 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P1 (212 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": false,
+              "fits": true,
+              "leftover": 288,
+              "verdict": "chosen",
+              "reason": "First free block that fits (500 KB >= 212 KB, 288 KB leftover)"
+            }
+          ]
+        },
+        {
+          "processIndex": 1,
+          "processId": 2,
+          "processSize": 417,
+          "allocated": true,
+          "chosenBlockIndex": 4,
+          "chosenBlockId": 5,
+          "remainingInBlock": 183,
+          "explanation": "P2 (417 KB) -> Block 5 (600 KB): first block that fits (183 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P1"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": false,
+              "fits": true,
+              "leftover": 183,
+              "verdict": "chosen",
+              "reason": "First free block that fits (600 KB >= 417 KB, 183 KB leftover)"
+            }
+          ]
+        },
+        {
+          "processIndex": 2,
+          "processId": 3,
+          "processSize": 112,
+          "allocated": true,
+          "chosenBlockIndex": 2,
+          "chosenBlockId": 3,
+          "remainingInBlock": 88,
+          "explanation": "P3 (112 KB) -> Block 3 (200 KB): first block that fits (88 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P3 (112 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P1"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": true,
+              "leftover": 88,
+              "verdict": "chosen",
+              "reason": "First free block that fits (200 KB >= 112 KB, 88 KB leftover)"
+            }
+          ]
+        },
+        {
+          "processIndex": 3,
+          "processId": 4,
+          "processSize": 426,
+          "allocated": false,
+          "chosenBlockIndex": -1,
+          "chosenBlockId": -1,
+          "remainingInBlock": 0,
+          "explanation": "P4 (426 KB) -> Not Allocated: no free block >= 426 KB",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P4 (426 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P1"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is occupied by P3"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is smaller than P4 (426 KB)"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 5 (600 KB) is occupied by P2"
+            }
+          ]
+        }
+      ],
+      "blockStates": [
+        {"blockId": 1, "originalSize": 100, "remainingSize": 100, "allocatedProcIndex": -1},
+        {"blockId": 2, "originalSize": 500, "remainingSize": 288, "allocatedProcIndex": 0},
+        {"blockId": 3, "originalSize": 200, "remainingSize": 88, "allocatedProcIndex": 2},
+        {"blockId": 4, "originalSize": 300, "remainingSize": 300, "allocatedProcIndex": -1},
+        {"blockId": 5, "originalSize": 600, "remainingSize": 183, "allocatedProcIndex": 1}
+      ],
+      "allocations": [
+        {"processId": 1, "size": 212, "allocatedBlockIndex": 1, "allocatedBlockId": 2},
+        {"processId": 2, "size": 417, "allocatedBlockIndex": 4, "allocatedBlockId": 5},
+        {"processId": 3, "size": 112, "allocatedBlockIndex": 2, "allocatedBlockId": 3},
+        {"processId": 4, "size": 426, "allocatedBlockIndex": -1, "allocatedBlockId": -1}
+      ],
+      "summary": {
+        "allocatedCount": 3,
+        "totalProcesses": 4,
+        "internalFragmentation": 559,
+        "externalFragmentation": 400,
+        "unusedFreeMemory": 400
+      }
+    },
+    "best": {
+      "name": "Best Fit",
+      "steps": [
+        {
+          "processIndex": 0,
+          "processId": 1,
+          "processSize": 212,
+          "allocated": true,
+          "chosenBlockIndex": 3,
+          "chosenBlockId": 4,
+          "remainingInBlock": 88,
+          "explanation": "P1 (212 KB) -> Block 4 (300 KB): smallest block that fits (88 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P1 (212 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": false,
+              "fits": true,
+              "leftover": 288,
+              "verdict": "candidate",
+              "reason": "Fits with 288 KB leftover (new smallest fit so far)"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is smaller than P1 (212 KB)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": false,
+              "fits": true,
+              "leftover": 88,
+              "verdict": "chosen",
+              "reason": "Smallest free block that fits (88 KB leftover)"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": false,
+              "fits": true,
+              "leftover": 388,
+              "verdict": "candidate",
+              "reason": "Fits (388 KB leftover), larger than current best (88 KB)"
+            }
+          ]
+        },
+        {
+          "processIndex": 1,
+          "processId": 2,
+          "processSize": 417,
+          "allocated": true,
+          "chosenBlockIndex": 1,
+          "chosenBlockId": 2,
+          "remainingInBlock": 83,
+          "explanation": "P2 (417 KB) -> Block 2 (500 KB): smallest block that fits (83 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": false,
+              "fits": true,
+              "leftover": 83,
+              "verdict": "chosen",
+              "reason": "Smallest free block that fits (83 KB leftover)"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is occupied by P1"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": false,
+              "fits": true,
+              "leftover": 183,
+              "verdict": "candidate",
+              "reason": "Fits (183 KB leftover), larger than current best (83 KB)"
+            }
+          ]
+        },
+        {
+          "processIndex": 2,
+          "processId": 3,
+          "processSize": 112,
+          "allocated": true,
+          "chosenBlockIndex": 2,
+          "chosenBlockId": 3,
+          "remainingInBlock": 88,
+          "explanation": "P3 (112 KB) -> Block 3 (200 KB): smallest block that fits (88 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P3 (112 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P2"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": true,
+              "leftover": 88,
+              "verdict": "chosen",
+              "reason": "Smallest free block that fits (88 KB leftover)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is occupied by P1"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": false,
+              "fits": true,
+              "leftover": 488,
+              "verdict": "candidate",
+              "reason": "Fits (488 KB leftover), larger than current best (88 KB)"
+            }
+          ]
+        },
+        {
+          "processIndex": 3,
+          "processId": 4,
+          "processSize": 426,
+          "allocated": true,
+          "chosenBlockIndex": 4,
+          "chosenBlockId": 5,
+          "remainingInBlock": 174,
+          "explanation": "P4 (426 KB) -> Block 5 (600 KB): smallest block that fits (174 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P4 (426 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P2"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is occupied by P3"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is occupied by P1"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": false,
+              "fits": true,
+              "leftover": 174,
+              "verdict": "chosen",
+              "reason": "Smallest free block that fits (174 KB leftover)"
+            }
+          ]
+        }
+      ],
+      "blockStates": [
+        {"blockId": 1, "originalSize": 100, "remainingSize": 100, "allocatedProcIndex": -1},
+        {"blockId": 2, "originalSize": 500, "remainingSize": 83, "allocatedProcIndex": 1},
+        {"blockId": 3, "originalSize": 200, "remainingSize": 88, "allocatedProcIndex": 2},
+        {"blockId": 4, "originalSize": 300, "remainingSize": 88, "allocatedProcIndex": 0},
+        {"blockId": 5, "originalSize": 600, "remainingSize": 174, "allocatedProcIndex": 3}
+      ],
+      "allocations": [
+        {"processId": 1, "size": 212, "allocatedBlockIndex": 3, "allocatedBlockId": 4},
+        {"processId": 2, "size": 417, "allocatedBlockIndex": 1, "allocatedBlockId": 2},
+        {"processId": 3, "size": 112, "allocatedBlockIndex": 2, "allocatedBlockId": 3},
+        {"processId": 4, "size": 426, "allocatedBlockIndex": 4, "allocatedBlockId": 5}
+      ],
+      "summary": {
+        "allocatedCount": 4,
+        "totalProcesses": 4,
+        "internalFragmentation": 433,
+        "externalFragmentation": 0,
+        "unusedFreeMemory": 100
+      }
+    },
+    "worst": {
+      "name": "Worst Fit",
+      "steps": [
+        {
+          "processIndex": 0,
+          "processId": 1,
+          "processSize": 212,
+          "allocated": true,
+          "chosenBlockIndex": 4,
+          "chosenBlockId": 5,
+          "remainingInBlock": 388,
+          "explanation": "P1 (212 KB) -> Block 5 (600 KB): largest block that fits (388 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P1 (212 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": false,
+              "fits": true,
+              "leftover": 288,
+              "verdict": "candidate",
+              "reason": "Fits with 288 KB leftover (new largest fit so far)"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is smaller than P1 (212 KB)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": false,
+              "fits": true,
+              "leftover": 88,
+              "verdict": "candidate",
+              "reason": "Fits (88 KB leftover), smaller than current worst (288 KB)"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": false,
+              "fits": true,
+              "leftover": 388,
+              "verdict": "chosen",
+              "reason": "Largest free block that fits (388 KB leftover)"
+            }
+          ]
+        },
+        {
+          "processIndex": 1,
+          "processId": 2,
+          "processSize": 417,
+          "allocated": true,
+          "chosenBlockIndex": 1,
+          "chosenBlockId": 2,
+          "remainingInBlock": 83,
+          "explanation": "P2 (417 KB) -> Block 2 (500 KB): largest block that fits (83 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": false,
+              "fits": true,
+              "leftover": 83,
+              "verdict": "chosen",
+              "reason": "Largest free block that fits (83 KB leftover)"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is smaller than P2 (417 KB)"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 5 (600 KB) is occupied by P1"
+            }
+          ]
+        },
+        {
+          "processIndex": 2,
+          "processId": 3,
+          "processSize": 112,
+          "allocated": true,
+          "chosenBlockIndex": 3,
+          "chosenBlockId": 4,
+          "remainingInBlock": 188,
+          "explanation": "P3 (112 KB) -> Block 4 (300 KB): largest block that fits (188 KB leftover)",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P3 (112 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P2"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": true,
+              "leftover": 88,
+              "verdict": "candidate",
+              "reason": "Fits with 88 KB leftover (new largest fit so far)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": false,
+              "fits": true,
+              "leftover": 188,
+              "verdict": "chosen",
+              "reason": "Largest free block that fits (188 KB leftover)"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 5 (600 KB) is occupied by P1"
+            }
+          ]
+        },
+        {
+          "processIndex": 3,
+          "processId": 4,
+          "processSize": 426,
+          "allocated": false,
+          "chosenBlockIndex": -1,
+          "chosenBlockId": -1,
+          "remainingInBlock": 0,
+          "explanation": "P4 (426 KB) -> Not Allocated: no free block >= 426 KB",
+          "checks": [
+            {
+              "blockIndex": 0,
+              "blockId": 1,
+              "blockSize": 100,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 1 (100 KB) is smaller than P4 (426 KB)"
+            },
+            {
+              "blockIndex": 1,
+              "blockId": 2,
+              "blockSize": 500,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 2 (500 KB) is occupied by P2"
+            },
+            {
+              "blockIndex": 2,
+              "blockId": 3,
+              "blockSize": 200,
+              "occupied": false,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 3 (200 KB) is smaller than P4 (426 KB)"
+            },
+            {
+              "blockIndex": 3,
+              "blockId": 4,
+              "blockSize": 300,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 4 (300 KB) is occupied by P3"
+            },
+            {
+              "blockIndex": 4,
+              "blockId": 5,
+              "blockSize": 600,
+              "occupied": true,
+              "fits": false,
+              "leftover": -1,
+              "verdict": "rejected",
+              "reason": "Block 5 (600 KB) is occupied by P1"
+            }
+          ]
+        }
+      ],
+      "blockStates": [
+        {"blockId": 1, "originalSize": 100, "remainingSize": 100, "allocatedProcIndex": -1},
+        {"blockId": 2, "originalSize": 500, "remainingSize": 83, "allocatedProcIndex": 1},
+        {"blockId": 3, "originalSize": 200, "remainingSize": 200, "allocatedProcIndex": -1},
+        {"blockId": 4, "originalSize": 300, "remainingSize": 188, "allocatedProcIndex": 2},
+        {"blockId": 5, "originalSize": 600, "remainingSize": 388, "allocatedProcIndex": 0}
+      ],
+      "allocations": [
+        {"processId": 1, "size": 212, "allocatedBlockIndex": 4, "allocatedBlockId": 5},
+        {"processId": 2, "size": 417, "allocatedBlockIndex": 1, "allocatedBlockId": 2},
+        {"processId": 3, "size": 112, "allocatedBlockIndex": 3, "allocatedBlockId": 4},
+        {"processId": 4, "size": 426, "allocatedBlockIndex": -1, "allocatedBlockId": -1}
+      ],
+      "summary": {
+        "allocatedCount": 3,
+        "totalProcesses": 4,
+        "internalFragmentation": 659,
+        "externalFragmentation": 300,
+        "unusedFreeMemory": 300
+      }
+    }
+  }
+}
